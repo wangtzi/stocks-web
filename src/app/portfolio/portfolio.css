@@ -1,0 +1,384 @@
+/* ===== Portfolio Page Styles ===== */
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.portfolio-root {
+  min-height: 100vh;
+
+  /* Color tokens */
+  --bg: #f0f2f7;
+  --bg1: #ffffff;
+  --bg2: #f7f8fb;
+  --bg3: #eef0f5;
+  --nav-bg: #2d2f30;
+  --border: rgba(0, 0, 0, 0.07);
+  --border2: rgba(0, 0, 0, 0.12);
+  --text: #1a1c1e;
+  --text2: #5a6478;
+  --text3: #9aa0b0;
+  --accent: #2563eb;
+  --accent-bg: #dbeafe;
+  --up: #16a34a;
+  --up-bg: #dcfce7;
+  --down: #dc2626;
+  --down-bg: #fee2e2;
+  --orange: #ea580c;
+  --orange-bg: #ffedd5;
+  --purple: #7c3aed;
+  --purple-bg: #ede9fe;
+
+  /* Font stacks — fall back to system fonts if Next.js variables aren't injected */
+  --mono: var(--font-ibm-plex-mono), 'IBM Plex Mono', monospace;
+  --sans: var(--font-dm-sans), 'DM Sans', sans-serif;
+
+  /* Shadow scale */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.07), 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --radius: 14px;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+}
+
+/* ── NAV ────────────────────────────────────────────────────────────────── */
+.portfolio-root .top-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 60px; background: var(--nav-bg);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+}
+.portfolio-root .nav-brand {
+  display: flex; align-items: center; gap: 10px;
+}
+.portfolio-root .nav-logo {
+  width: 32px; height: 32px; background: var(--accent); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 11px; font-weight: 700; color: #fff;
+}
+.portfolio-root .nav-brand-text {
+  font-size: 15px; font-weight: 700; color: #fff;
+}
+.portfolio-root .nav-brand-sub {
+  font-family: var(--mono); font-size: 9px; color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.1em; text-transform: uppercase; margin-top: 1px;
+}
+.portfolio-root .nav-back {
+  display: flex; align-items: center; gap: 8px;
+  background: transparent; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px;
+  padding: 6px 14px; color: rgba(255, 255, 255, 0.7);
+  font-family: var(--sans); font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: all 0.15s; text-decoration: none;
+}
+.portfolio-root .nav-back:hover {
+  border-color: rgba(255, 255, 255, 0.4); color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+.portfolio-root .nav-menu-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px;
+  cursor: pointer; color: rgba(255, 255, 255, 0.7);
+  margin-right: 4px; transition: all 0.15s;
+}
+.portfolio-root .nav-menu-btn:hover {
+  border-color: rgba(255, 255, 255, 0.4); color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ── SIDEBAR ────────────────────────────────────────────────────────────── */
+.portfolio-root .sidebar-overlay {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 200;
+  opacity: 0; pointer-events: none; transition: opacity 0.25s;
+  backdrop-filter: blur(2px);
+}
+.portfolio-root .sidebar-overlay.open {
+  opacity: 1; pointer-events: all;
+}
+.portfolio-root .sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0; width: 250px;
+  background: var(--nav-bg);
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.18);
+  z-index: 300; display: flex; flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.portfolio-root .sidebar.open {
+  transform: translateX(0);
+}
+.portfolio-root .sidebar-top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  height: 60px; flex-shrink: 0;
+}
+.portfolio-root .sidebar-close {
+  background: transparent; border: none; color: rgba(255, 255, 255, 0.45);
+  cursor: pointer; padding: 6px; border-radius: 6px;
+  display: flex; align-items: center;
+  transition: color 0.15s, background 0.15s;
+}
+.portfolio-root .sidebar-close:hover {
+  color: #fff; background: rgba(255, 255, 255, 0.08);
+}
+.portfolio-root .sidebar-nav {
+  flex: 1; padding: 20px 12px; display: flex; flex-direction: column; gap: 2px;
+}
+.portfolio-root .sidebar-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 13px 16px; border-radius: 10px; cursor: pointer;
+  color: rgba(255, 255, 255, 0.55); font-size: 14px; font-weight: 500;
+  border: none; background: transparent; width: 100%; text-align: left;
+  font-family: var(--sans); transition: background 0.15s, color 0.15s;
+  text-decoration: none;
+}
+.portfolio-root .sidebar-item:hover {
+  background: rgba(255, 255, 255, 0.08); color: #fff;
+}
+.portfolio-root .sidebar-item.active {
+  background: var(--accent); color: #fff;
+}
+.portfolio-root .sidebar-section-label {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: rgba(255, 255, 255, 0.25);
+  padding: 12px 16px 6px;
+}
+.portfolio-root .sidebar-footer {
+  padding: 16px 20px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--mono); font-size: 10px; color: rgba(255, 255, 255, 0.25);
+  line-height: 1.8;
+}
+
+/* ── MAIN CONTENT ──────────────────────────────────────────────────────── */
+.portfolio-root .app {
+  padding: 92px 28px 60px; max-width: 1200px; margin: 0 auto;
+}
+
+/* ── PAGE HEADER ───────────────────────────────────────────────────────── */
+.portfolio-root .page-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 28px;
+}
+.portfolio-root .page-title {
+  font-size: 26px; font-weight: 700; color: var(--text); letter-spacing: -0.02em;
+}
+.portfolio-root .page-sub {
+  font-family: var(--mono); font-size: 11px; color: var(--text3); margin-top: 4px;
+}
+.portfolio-root .live-dot {
+  display: inline-block; width: 7px; height: 7px; background: var(--up);
+  border-radius: 50%; animation: pulse 2s ease-in-out infinite; margin-right: 6px;
+}
+
+/* ── SUMMARY CARDS ─────────────────────────────────────────────────────── */
+.portfolio-root .summary-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px;
+}
+.portfolio-root .summary-card {
+  background: var(--bg1); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px 22px; box-shadow: var(--shadow-sm);
+}
+.portfolio-root .sc-label {
+  font-family: var(--mono); font-size: 9px; font-weight: 600; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 8px;
+}
+.portfolio-root .sc-val {
+  font-family: var(--mono); font-size: 26px; font-weight: 700; color: var(--text);
+  letter-spacing: -0.02em; line-height: 1;
+}
+.portfolio-root .sc-sub {
+  font-family: var(--mono); font-size: 11px; margin-top: 6px;
+}
+.portfolio-root .sc-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+}
+
+/* ── TWO-COLUMN GRID ───────────────────────────────────────────────────── */
+.portfolio-root .main-grid {
+  display: grid; grid-template-columns: 1fr 320px; gap: 20px; align-items: start;
+}
+
+/* ── CARD ──────────────────────────────────────────────────────────────── */
+.portfolio-root .card {
+  background: var(--bg1); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); overflow: hidden;
+}
+.portfolio-root .card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 22px; border-bottom: 1px solid var(--border); background: var(--bg2);
+}
+.portfolio-root .card-title {
+  font-size: 14px; font-weight: 700; color: var(--text);
+}
+.portfolio-root .card-action {
+  font-family: var(--mono); font-size: 10px; color: var(--accent);
+  cursor: pointer; letter-spacing: 0.06em;
+}
+
+/* ── HOLDINGS TABLE ────────────────────────────────────────────────────── */
+.portfolio-root .holdings-table {
+  width: 100%; border-collapse: collapse;
+}
+.portfolio-root .holdings-table th {
+  padding: 10px 20px; text-align: left; font-family: var(--mono); font-size: 9px;
+  font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text3);
+  background: var(--bg2); border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.portfolio-root .holdings-table th.right,
+.portfolio-root .holdings-table td.right {
+  text-align: right;
+}
+.portfolio-root .holdings-table tbody tr {
+  border-bottom: 1px solid var(--border); transition: background 0.12s; cursor: pointer;
+}
+.portfolio-root .holdings-table tbody tr:last-child {
+  border-bottom: none;
+}
+.portfolio-root .holdings-table tbody tr:hover {
+  background: var(--bg2);
+}
+.portfolio-root .holdings-table td {
+  padding: 14px 20px; vertical-align: middle;
+}
+.portfolio-root .ticker-block {
+  display: flex; align-items: center; gap: 12px;
+}
+.portfolio-root .ticker-dot {
+  width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0;
+}
+.portfolio-root .ticker-code {
+  font-family: var(--mono); font-size: 12px; font-weight: 700;
+  color: var(--accent); letter-spacing: 0.06em;
+}
+.portfolio-root .ticker-name-sm {
+  font-size: 13px; font-weight: 700; color: var(--text); margin-top: 1px;
+}
+.portfolio-root .ticker-sector-sm {
+  font-family: var(--mono); font-size: 9px; color: var(--text3);
+}
+.portfolio-root .price-cell {
+  font-family: var(--mono); font-size: 14px; font-weight: 700; color: var(--text);
+}
+.portfolio-root .price-cost {
+  font-family: var(--mono); font-size: 10px; color: var(--text3); margin-top: 2px;
+}
+.portfolio-root .pnl-val {
+  font-family: var(--mono); font-size: 13px; font-weight: 700;
+}
+.portfolio-root .pnl-pct {
+  font-family: var(--mono); font-size: 10px; margin-top: 2px;
+  display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 20px;
+}
+.portfolio-root .up   { color: var(--up); }
+.portfolio-root .down { color: var(--down); }
+.portfolio-root .up-bg   { background: var(--up-bg);   color: var(--up); }
+.portfolio-root .down-bg { background: var(--down-bg); color: var(--down); }
+.portfolio-root .weight-bar-wrap {
+  display: flex; align-items: center; gap: 8px;
+}
+.portfolio-root .weight-bar-bg {
+  width: 60px; height: 5px; background: var(--bg3); border-radius: 3px; overflow: hidden;
+}
+.portfolio-root .weight-bar-fill {
+  height: 100%; border-radius: 3px;
+}
+.portfolio-root .weight-pct {
+  font-family: var(--mono); font-size: 11px; color: var(--text2);
+}
+.portfolio-root .day-chg {
+  display: inline-flex; align-items: center; padding: 3px 8px;
+  border-radius: 20px; font-family: var(--mono); font-size: 11px; font-weight: 700;
+}
+
+/* ── DONUT CHART ───────────────────────────────────────────────────────── */
+.portfolio-root .donut-wrap {
+  padding: 22px;
+}
+.portfolio-root .donut-svg {
+  display: block; margin: 0 auto;
+}
+.portfolio-root .donut-legend {
+  margin-top: 18px; display: flex; flex-direction: column; gap: 8px;
+}
+.portfolio-root .legend-row {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.portfolio-root .legend-dot {
+  width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; margin-right: 8px;
+}
+.portfolio-root .legend-name {
+  font-size: 12px; font-weight: 600; color: var(--text);
+  display: flex; align-items: center; flex: 1;
+}
+.portfolio-root .legend-pct {
+  font-family: var(--mono); font-size: 11px; color: var(--text2); font-weight: 600;
+}
+
+/* ── TRANSACTIONS ──────────────────────────────────────────────────────── */
+.portfolio-root .txn-list {
+  padding: 6px 0;
+}
+.portfolio-root .txn-row {
+  display: flex; align-items: center; gap: 12px; padding: 12px 22px;
+  border-bottom: 1px solid var(--border); transition: background 0.12s;
+}
+.portfolio-root .txn-row:last-child {
+  border-bottom: none;
+}
+.portfolio-root .txn-row:hover {
+  background: var(--bg2);
+}
+.portfolio-root .txn-icon {
+  width: 34px; height: 34px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 13px; font-weight: 700; font-family: var(--mono);
+}
+.portfolio-root .txn-info {
+  flex: 1;
+}
+.portfolio-root .txn-name {
+  font-size: 13px; font-weight: 700; color: var(--text);
+}
+.portfolio-root .txn-date {
+  font-family: var(--mono); font-size: 10px; color: var(--text3); margin-top: 1px;
+}
+.portfolio-root .txn-amount {
+  text-align: right;
+}
+.portfolio-root .txn-val {
+  font-family: var(--mono); font-size: 13px; font-weight: 700;
+}
+.portfolio-root .txn-shares {
+  font-family: var(--mono); font-size: 10px; color: var(--text3); margin-top: 1px;
+}
+
+/* ── PERFORMANCE CHART ─────────────────────────────────────────────────── */
+.portfolio-root .perf-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 22px 10px;
+}
+.portfolio-root .perf-tabs {
+  display: flex; gap: 4px;
+}
+.portfolio-root .perf-tab {
+  font-family: var(--mono); font-size: 10px; padding: 3px 8px; border-radius: 6px;
+  cursor: pointer; color: var(--text3); border: none; background: transparent;
+  transition: all 0.15s; font-weight: 600;
+}
+.portfolio-root .perf-tab.active {
+  background: var(--accent-bg); color: var(--accent);
+}
+.portfolio-root .perf-wrap {
+  padding: 0 22px 18px;
+}
+
+/* ── BADGE ─────────────────────────────────────────────────────────────── */
+.portfolio-root .badge {
+  display: inline-block; border-radius: 20px; padding: 3px 10px;
+  font-size: 11px; font-weight: 700; font-family: var(--mono);
+}
